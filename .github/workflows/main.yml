@@ -12,8 +12,8 @@ jobs:
       - run: npm install
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ https://cptikufvqtfnwvirmksk.supabase.co }}
-          VITE_SUPABASE_ANON_KEY: ${{ sb_publishable_KXfgDdoFylogvRAK808b1Q_n6QrzdFp }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       - run: npx cap add android && npx cap sync android
       - run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
